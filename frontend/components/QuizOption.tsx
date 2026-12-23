@@ -15,7 +15,7 @@ export function QuizOption({ letter, label, isActive, onSelect }: QuizOptionProp
       className={`flex w-full items-center gap-4 rounded-lg border-2 p-4 text-left transition-all ${isActive ? "border-primary bg-primary/10 shadow-sm" : "border-border bg-card text-foreground hover:border-muted-foreground/30 hover:bg-muted/30"}`}
     >
       <div
-        className={`w-9 h-9 shrink-0 rounded-full flex items-center justify-center font-black text-sm ${isActive ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}
+        className={`w-9 h-9 shrink-0 rounded-full flex items-center justify-center font-black text-sm ${isActive ? "bg-primary text-primary-foreground" : "bg-muted text-neutral-600"}`}
       >
         {letter}
       </div>

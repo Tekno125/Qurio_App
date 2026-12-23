@@ -459,7 +459,7 @@ export default function QuizView({
                 <button
                   type="submit"
                   disabled={(isChoice && !selectedOptionId) || isSubmitting}
-                  className="mt-6 w-full rounded-lg bg-primary p-4 text-sm font-bold text-primary-foreground transition-all hover:bg-primary/90 active:scale-[0.98] disabled:opacity-50"
+                  className="mt-6 w-full rounded-lg bg-primary p-4 text-sm font-bold text-primary-foreground transition-all hover:bg-brand-800 active:scale-[0.98] disabled:opacity-50"
                 >
                   {isSubmitting ? "Mengirim..." : "Kirim Jawaban"}
                 </button>

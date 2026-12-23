@@ -261,7 +261,7 @@ function DashboardPreview() {
             height={37}
             className="mb-6 h-8 w-auto object-contain object-left"
           />
-          <span className="mb-5 flex min-h-10 items-center justify-center rounded-lg bg-brand-500 px-2 text-xs font-semibold text-white">
+          <span className="mb-5 flex min-h-10 items-center justify-center rounded-lg bg-primary px-2 text-xs font-semibold text-white">
             + Buat Sesi Baru
           </span>
           <p className="mb-2 px-2 text-xs font-semibold text-[#64728d]">
@@ -276,7 +276,7 @@ function DashboardPreview() {
               <IconList className="size-4" />
               Session List
             </span>
-            <span className="flex min-h-9 items-center gap-2 rounded-lg bg-brand-500 px-2.5 font-semibold text-white">
+            <span className="flex min-h-9 items-center gap-2 rounded-lg bg-sidebar-primary px-2.5 font-semibold text-white">
               <IconTrendingUp className="size-4" />
               Analytics
             </span>
@@ -626,7 +626,7 @@ export default function App() {
               <span>Masuk</span>
             </Link>
             <Link
-              className="inline-flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-xl bg-brand-500 px-2.5 py-2.5 text-xs font-bold text-white shadow-[0_1px_2px_rgba(15,23,42,0.08),0_6px_16px_-6px_rgba(59,91,255,0.55)] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-brand-600 hover:shadow-[0_10px_24px_-8px_rgba(59,91,255,0.6)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:px-4 sm:text-sm"
+              className="inline-flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-xl bg-primary px-2.5 py-2.5 text-xs font-bold text-white shadow-[0_1px_2px_rgba(15,23,42,0.08),0_6px_16px_-6px_rgba(59,91,255,0.55)] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-brand-800 hover:shadow-[0_10px_24px_-8px_rgba(59,91,255,0.6)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:px-4 sm:text-sm"
               href="/register"
             >
               <span>Daftar Gratis</span>
@@ -687,7 +687,7 @@ export default function App() {
             <Link
               href="/register"
               onClick={() => setMobileMenuOpen(false)}
-              className="inline-flex min-h-11 items-center justify-center rounded-xl bg-brand-500 px-4 text-sm font-bold text-white hover:bg-brand-600"
+              className="inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-4 text-sm font-bold text-white hover:bg-brand-800"
             >
               Daftar Gratis
             </Link>
@@ -957,7 +957,7 @@ export default function App() {
               <div className="mt-4 grid w-full grid-cols-2 items-stretch gap-2 sm:mt-7 sm:flex sm:w-auto sm:flex-wrap sm:justify-center sm:gap-4">
                 <Link
                   href="/register"
-                  className="inline-flex min-h-12 items-center justify-center gap-1 rounded-xl bg-brand-500 px-2 py-3 text-[13px] font-bold text-white shadow-[0_1px_2px_rgba(15,23,42,0.08),0_10px_24px_-8px_rgba(59,91,255,0.6)] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-brand-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:gap-2 sm:px-6 sm:text-sm"
+                  className="inline-flex min-h-12 items-center justify-center gap-1 rounded-xl bg-primary px-2 py-3 text-[13px] font-bold text-white shadow-[0_1px_2px_rgba(15,23,42,0.08),0_10px_24px_-8px_rgba(59,91,255,0.6)] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-brand-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:gap-2 sm:px-6 sm:text-sm"
                 >
                   Buat Sesi Gratis
                   <IconArrowRight className="size-4" />
@@ -1028,7 +1028,7 @@ export default function App() {
             <h2 className="m-0 mb-4 text-3xl font-bold tracking-[-0.03em] sm:text-4xl">
               Sudah punya kode kelas?
             </h2>
-            <p className="m-0 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p className="m-0 max-w-xl text-base leading-relaxed text-neutral-600 sm:text-lg">
               Masukkan kode akses, nama, dan nomor absen untuk langsung masuk ke
               ruang kelas. Tanpa akun, tanpa aplikasi.
             </p>
@@ -1052,7 +1052,7 @@ export default function App() {
             {featureCards.map(([Icon, title, copy]) => (
               <article key={title} className="h-full">
                 <Card className="group h-full gap-0 border-border bg-card p-7 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_12px_32px_-16px_rgba(15,23,42,0.18)] transition-all duration-300 ease-out hover:-translate-y-1 hover:border-brand-200 hover:shadow-[0_1px_2px_rgba(15,23,42,0.04),0_20px_40px_-16px_rgba(59,91,255,0.28)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-                  <span className="mb-6 grid size-14 place-items-center rounded-2xl bg-brand-50 text-primary ring-1 ring-brand-100 transition-colors duration-300 group-hover:bg-brand-500 group-hover:text-white group-hover:ring-brand-500">
+                  <span className="mb-6 grid size-14 place-items-center rounded-2xl bg-brand-50 text-primary ring-1 ring-brand-100 transition-colors duration-300 group-hover:bg-brand-700 group-hover:text-white group-hover:ring-brand-700">
                     <Icon className="size-7" />
                   </span>
                   <CardHeader className="p-0">
@@ -1101,6 +1101,7 @@ export default function App() {
             eyebrow="4 INTERAKSI UTAMA"
             title="Interaksi yang membuat kelas hidup."
             description="Bangun sinyal pemahaman dari setiap suara di kelas."
+            className="[&_p]:text-neutral-600"
           />
 
           <div className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 xl:grid-cols-4">
@@ -1123,13 +1124,13 @@ export default function App() {
                   <em className="text-[26px] not-italic text-indigo-500">
                     Seru
                   </em>
-                  <strong className="text-lg text-emerald-600">
+                  <strong className="text-lg text-emerald-700">
                     Eksperimen
                   </strong>
                   <span className="text-[15px] text-muted-foreground">
                     Berani
                   </span>
-                  <i className="text-xl not-italic text-teal-600">Ide</i>
+                  <i className="text-xl not-italic text-teal-700">Ide</i>
                   <small className="text-sm text-muted-foreground">
                     Diskusi
                   </small>
@@ -1351,7 +1352,7 @@ export default function App() {
       {/* ========================== CTA UNTUK GURU ====================== */}
       <section id="daftar-guru" className="bg-audience-section py-20 sm:py-24">
         <div className="mx-auto w-full max-w-6xl px-6">
-          <div className="relative overflow-hidden rounded-3xl bg-brand-600 px-6 py-14 text-center shadow-[0_32px_64px_-24px_rgba(59,91,255,0.55)] sm:px-12 lg:grid lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12 lg:text-left">
+          <div className="relative overflow-hidden rounded-3xl bg-brand-700 px-6 py-14 text-center shadow-[0_32px_64px_-24px_rgba(59,91,255,0.55)] sm:px-12 lg:grid lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12 lg:text-left">
             <div
               className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-white/10 blur-2xl"
               aria-hidden="true"

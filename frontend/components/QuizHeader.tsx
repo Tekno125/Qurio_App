@@ -16,7 +16,7 @@ export function QuizHeader({ title, onLeave }: QuizHeaderProps) {
           {title}
           <span className="inline-flex items-center gap-1.5">
             <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-            <span className="text-xs font-bold text-green-600 uppercase">
+            <span className="text-xs font-bold text-green-700 uppercase">
               Live
             </span>
           </span>

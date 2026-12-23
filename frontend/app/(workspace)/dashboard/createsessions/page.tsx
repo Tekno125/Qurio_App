@@ -251,7 +251,7 @@ function CreateSessionsPage() {
                     <span className="block text-sm font-semibold text-foreground">
                       Sesi Quiz
                     </span>
-                    <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">
+                    <span className="mt-1 block text-xs leading-relaxed text-neutral-600">
                       Ada nilai. Cocok untuk ujian, pre-test, atau kuis
                       penilaian. Hanya bisa berisi soal quiz.
                     </span>
@@ -282,7 +282,7 @@ function CreateSessionsPage() {
                     <span className="block text-sm font-semibold text-foreground">
                       Sesi Interaktif
                     </span>
-                    <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">
+                    <span className="mt-1 block text-xs leading-relaxed text-neutral-600">
                       Tanpa nilai. Cocok untuk diskusi, brainstorming, atau ice
                       breaker. Bisa berisi wordcloud, tanya jawab, dan polling.
                     </span>
@@ -441,7 +441,7 @@ function CreateSessionsPage() {
                 <div className="flex flex-col gap-2">
                   {fields.map((field, index) => (
                     <div key={field.id} className="flex items-center gap-2">
-                      <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-muted text-xs font-bold text-muted-foreground">
+                      <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-muted text-xs font-bold text-neutral-600">
                         {index + 1}
                       </span>
                       <Input

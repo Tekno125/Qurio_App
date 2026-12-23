@@ -21,7 +21,7 @@ export function LegalPlaceholder({ title }: { title: string }) {
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
           Informasi {title.toLowerCase()} Qurio sedang disiapkan. Halaman ini akan diperbarui setelah ketentuannya ditinjau.
         </p>
-        <Link href="/" className="mt-8 inline-flex min-h-12 items-center justify-center rounded-xl bg-brand-500 px-5 text-sm font-bold text-white transition-colors hover:bg-brand-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500">
+        <Link href="/" className="mt-8 inline-flex min-h-12 items-center justify-center rounded-xl bg-primary px-5 text-sm font-bold text-white transition-colors hover:bg-brand-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500">
           Kembali ke beranda
         </Link>
       </section>

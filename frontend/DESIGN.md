@@ -40,7 +40,7 @@ diekspos ke Tailwind lewat `@theme inline`. Nilai light utama:
 |---|---|---|---|
 | `--background` | `oklch(1 0 0)` (putih) | `--foreground` | `oklch(0.145 0 0)` (±`#262626`) |
 | `--card` / `--popover` | putih | `--card-foreground` / `--popover-foreground` | sama dengan foreground |
-| `--primary` | `#335EFF` | `--primary-foreground` | putih |
+| `--primary` | `#1F3AC2` | `--primary-foreground` | putih |
 | `--muted` | `oklch(0.97 0 0)` (±`#F5F5F5`) | `--muted-foreground` | `oklch(0.556 0 0)` (±`#737373`) |
 | `--border` / `--input` | `oklch(0.922 0 0)` (±`#E5E5E5`) | `--ring` | `oklch(0.708 0 0)` |
 | `--destructive` | `oklch(0.577 0.245 27.325)` (±`#E7000B`) | `--accent` | `oklch(0.97 0 0)` |
@@ -56,17 +56,39 @@ Token custom lain di `@theme`: `--color-ink #172033`, `--color-slate #53627A`,
 
 ### Variable warna di Figma
 
+Collection `Shadcn Theme` (mode tunggal) berisi token semantik sebagai pasangan
+variable `Light/*` dan `Dark/*` — nilainya sesuai token di `globals.css`
+(oklch dikonversi ke sRGB), termasuk palet `brand-*` dan `wordcloud-*`.
+Variable `Dark/*` sudah terdefinisi tapi belum dipakai karena belum ada halaman
+dark di Figma; halaman terang memakai `Light/*`.
+
 Collection `Tailwind Colors` berisi palet Tailwind standar per nama
 (`slate-50..950`, `gray-*`, `zinc-*`, `neutral-*`, `stone-*`, `red-*`, `orange-*`,
 `amber-*`, `yellow-*`, `lime-*`, `green-*`, `emerald-*`, `teal-*`, `cyan-*`, `sky-*`,
-`blue-*`, `indigo-*`, `violet-*`, `purple-*`, `fuchsia-*`, `pink-*`, `rose-*`).
-Catatan mapping yang penting:
+`blue-*`, `indigo-*`, `violet-*`, `purple-*`, `fuchsia-*`, `pink-*`, `rose-*`) —
+dipakai untuk warna palet langsung (mis. `neutral-600` pada teks yang digelapkan
+demi kontras, warna chart/data, dan warna ikon).
 
-- Putih di frame Figma terikat ke `zinc-50` (`#FAFAFA`) karena tidak ada variable
-  `#FFFFFF` persis. Di kode, background/card tetap putih murni dari token
-  `--background`/`--card` — jangan tiru `zinc-50` ke kode.
-- Warna teks muted `#737373` = `neutral-500`, teks utama `#262626` = `neutral-800`,
-  border `#E5E5E5` = `neutral-200`.
+Pemetaan variable Figma → token/kelas kode (jangan menyalin hex mentah dari
+Figma ke kode — yang dipindahkan adalah identitas tokennya):
+
+| Variable Figma (Light) | Token/kelas kode |
+|---|---|
+| `Light/background`, `Light/card`, `Light/popover` | `bg-background`, `bg-card`, `bg-popover` |
+| `Light/foreground` | `text-foreground` |
+| `Light/muted-foreground` | `text-muted-foreground` |
+| `Light/border`, `Light/input` | `border-border`, `border-input` |
+| `Light/primary` | `bg-primary`, `text-primary`, `border-primary` (aksen + tombol utama; nilai token primary `#1F3AC2`) |
+| `Light/sidebar`, `Light/sidebar-primary`, dst. | token `sidebar-*` |
+| `Light/wordcloud-1..6` | `var(--wordcloud-*)` |
+| `brand-500` s.d. `brand-700`, `brand-950` | `bg-brand-500` … `bg-brand-700`, `bg-brand-950` |
+
+Catatan: binding halaman terang sudah dimigrasi ke variable semantik `Light/*`
+dan `brand-*` pada 23 Des 2026 (1.450 binding diganti; nilai oklch asli yang
+sedikit berbeda dari pendekatan hex lama diterima). Pengecualian yang sengaja
+tetap memakai variable palet: teks yang digelapkan ke `neutral-600` demi kontras
+di atas tinted background, teks `red-700` di modal Pengaturan, serta warna
+data/chart.
 
 ## Tipografi
 
@@ -172,7 +194,10 @@ Aturan:
 - Belum ada komponen padanan (masih vektor lepas di internal Assets):
   ikon nav Analytics `bar-chart-2` (berbeda bentuk dari `chart-bar`),
   ikon tombol ekspor Analytics (muat ulang/download/file), ikon bulan terpisah
-  untuk frame `sun-moon` di modal (sekarang memakai `tabler-icon-sun`).
+  untuk frame `sun-moon` di modal (sekarang memakai `tabler-icon-sun`),
+  ikon empty state Analytics `trending-up` & `mood-empty` (vektor Tabler di
+  dalam varian `Analytics` `State=Empty`; ikon `users` memakai instance
+  `tabler-icon-users`).
 
 ## Komponen
 
@@ -191,7 +216,8 @@ Sidebar workspace diimplementasikan di `app/(workspace)/layout.tsx`.
 ### Komponen Figma (page `Assets`)
 
 `sidebar` (set), `nav-menu` (set), `create-new-quiz`, `Badge / Quiz / Outline`,
-`Badge / Interaktif / Outline`, `Analytics` (set), `Analytics / Tab` (set),
+`Badge / Interaktif / Outline`, `Analytics` (set; varian `Analytics Tabs` ×
+`State=Default|Empty`), `Analytics / Tab` (set),
 `Activate session button` / `End session button` (set), `quiz-header`,
 `Qurio-Cropped 1` (logo), ditambah 27 ikon di page `Icons`.
 
@@ -210,20 +236,20 @@ Sidebar workspace diimplementasikan di `app/(workspace)/layout.tsx`.
 
 | Route aplikasi | Page Figma | Status |
 |---|---|---|
-| `/` | `landing page` | page ada, masih kosong |
+| `/` | `landing page` | terisi (`landing-page` redesign, `landing-page-catatan-animasi` — belum diterapkan ke kode) |
 | `/login` | `login` | terisi |
 | `/register` | `register` | terisi |
 | `/syarat` | `syarat` | page kosong (baru dibuat) |
 | `/privasi` | `privasi` | page kosong (baru dibuat) |
 | `/dashboard` | `dashboard` | terisi (+ modal Pengaturan desktop/mobile) |
-| `/dashboard/createsessions` | `createsessions` | page kosong (baru dibuat) |
+| `/dashboard/createsessions` | `createsessions` | terisi (`createsessions` default quiz, `createsessions-opsi-quiz`, `createsessions-interaktif` wordcloud, `createsessions-interaktif-polling`, `createsessions-interaktif-qa`) |
 | `/dashboard/session/[id]` | `session/[id]` | terisi |
-| `/dashboard/session/[id]/create-poll` | `session/[id]/create-poll` | page kosong (baru dibuat) |
-| `/dashboard/session/[id]/poll/[pollId]/wordcloud` | `session/[id]/wordcloud` | page kosong (baru dibuat) |
-| `/dashboard/session/[id]/poll/[pollId]/qa` | `session/[id]/qa` | page kosong (baru dibuat) |
+| `/dashboard/session/[id]/create-poll` | `session/[id]/create-poll` | terisi (`create-poll` default Wordcloud, `create-poll-polling`, `create-poll-quiz`, `create-poll-error`) |
+| `/dashboard/session/[id]/poll/[pollId]/wordcloud` | `session/[id]/wordcloud` | terisi (`wordcloud`, `wordcloud-kosong`) |
+| `/dashboard/session/[id]/poll/[pollId]/qa` | `session/[id]/qa` | terisi (`qa`, `qa-kosong`) |
 | `/play/[id]` | `quiz` | terisi (QuizView: menjawab, menunggu, terkirim, berakhir, dialog keluar, QA) |
 | `/sessions` | `session` | terisi |
-| `/analytics`, `/analytics/quiz`, `/analytics/interactive` | `analitik` | frame `analytics/quiz` & `analytics/interaktif` di dalam page |
+| `/analytics`, `/analytics/quiz`, `/analytics/interactive` | `analitik` | frame `analytics/quiz` & `analytics/interaktif` (State=Default) serta `analytics/quiz-kosong` & `analytics/interaktif-kosong` (State=Empty, mengikuti empty state web) |
 | (error page) | `404` | terisi |
 
 Page Figma non-route: `Assets` (komponen), `Icons` (ikon + catatan ikon),
@@ -243,25 +269,31 @@ Page Figma non-route: `Assets` (komponen), `Icons` (ikon + catatan ikon),
 
 - Fokus terlihat global: `:focus-visible` outline `2px solid var(--primary)`
   offset 3px (`globals.css`), ditambah ring dari komponen shadcn.
-- Known issue kontras (dari audit Figma, nilai sama dengan token web):
-  teks `LIVE` hijau 3,16:1, label opsi muted 4,35:1, label “Ya, keluar” 4,14:1,
-  teks merah modal Pengaturan 3,08–3,76:1, `avatar-initials` 4,11:1.
-  Perbaikan kontras belum dikerjakan — bila diubah, samakan di kode dan Figma.
+- Kontras sudah diperbaiki per kasus pada 23 Des 2026 (Figma + kelas warna kode
+  yang sama): audit menunjukkan 820/849 teks lulus WCAG AA. Sisa 29 temuan adalah
+  teks tombol state disabled (Publish/Tutup sesi, dikecualikan WCAG) dan artefak
+  audit pada definisi komponen di Assets (background transparan/tumpang-tindih,
+  misalnya teks nav `slate-500` dan label badge yang terhadap tint aslinya lulus).
 
 ## Belum selesai (hutang design system)
 
 Detail dan angka terkini ada di page `Catatan` file Figma. Ringkasnya:
 
-- Text style: baru 2 dari 393 teks memakai text style; style `Semibold/*` salah isi.
-- Variable angka (spacing/radius/ukuran) baru terikat 4 dari 1.499 nilai.
-- Warna: 506 dari 819 nilai warna terikat variable; primary `#335EFF` belum ada
-  variable padanannya di Figma.
-- Styles: ±400 problems pada 48 style & 371 variable (unused/duplicate, nama token
+- Text style: 285 dari 892 teks memakai text style (audit 23 Des 2026); definisi
+  `Regular/Medium/Semibold/Bold/Black` sudah disamakan ke skala Tailwind web
+  (termasuk perbaikan `Semibold/*` dan penambahan `xs`/`Black`). Sisanya manual
+  terutama di page lama yang line-height-nya AUTO/kustom.
+- Variable angka: 2.928 dari 3.890 nilai terikat variable (audit 23 Des 2026),
+  termasuk collection baru `Qurio Numbers` (`spacing/*`, `radius/*`).
+- Warna: 1.666 dari 1.908 nilai terikat variable (audit 23 Des 2026); halaman
+  terang sudah memakai variable semantik `Light/*` dan `brand-*` dari collection
+  Shadcn Theme, sedangkan `Dark/*` baru terdefinisi (belum ada halaman dark).
+- Styles: 362 problems pada 61 style & 411 variable (unused/duplicate, nama token
   belum konsisten kebab-case seperti `blur/DEFAULT`, `Font/Family/Sans`).
-- Naming: ±53 layer masih bernama default (`Vector`, `Line`, `Group`).
+- Naming: 95 layer masih bernama default (`Vector`, `Line`, `Group`).
 - Komponen ikon yang belum ada padanannya: lihat bagian Ikon.
-- Struktur: hapus node hidden (dashboard ±52, session 7), page `landing page`
-  belum dibangun, enam page baru masih kosong.
+- Struktur: hapus node hidden (dashboard ±52, session 7), page `syarat` dan
+  `privasi` belum dibangun.
 
 ## Memperbarui dokumen ini
 
