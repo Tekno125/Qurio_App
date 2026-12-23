@@ -40,7 +40,7 @@ diekspos ke Tailwind lewat `@theme inline`. Nilai light utama:
 |---|---|---|---|
 | `--background` | `oklch(1 0 0)` (putih) | `--foreground` | `oklch(0.145 0 0)` (±`#262626`) |
 | `--card` / `--popover` | putih | `--card-foreground` / `--popover-foreground` | sama dengan foreground |
-| `--primary` | `#1F3AC2` | `--primary-foreground` | putih |
+| `--primary` | `var(--color-brand-700)` (`#1F3AC2`) | `--primary-foreground` | putih |
 | `--muted` | `oklch(0.97 0 0)` (±`#F5F5F5`) | `--muted-foreground` | `oklch(0.556 0 0)` (±`#737373`) |
 | `--border` / `--input` | `oklch(0.922 0 0)` (±`#E5E5E5`) | `--ring` | `oklch(0.708 0 0)` |
 | `--destructive` | `oklch(0.577 0.245 27.325)` (±`#E7000B`) | `--accent` | `oklch(0.97 0 0)` |
@@ -89,6 +89,26 @@ sedikit berbeda dari pendekatan hex lama diterima). Pengecualian yang sengaja
 tetap memakai variable palet: teks yang digelapkan ke `neutral-600` demi kontras
 di atas tinted background, teks `red-700` di modal Pengaturan, serta warna
 data/chart.
+
+### Menerapkan design Figma ke kode tanpa hex mentah
+
+- Jangan menyalin hex mentah dari inspector Figma sebagai nilai baru di kode.
+  Identifikasi variable/token yang terikat pada node (mis. `Light/primary`,
+  `brand-700`, `neutral-600`), lalu terjemahkan melalui tabel pemetaan di atas
+  ke token/kelas kode yang dipakai komponen yang sama.
+- Nilai literal hex/oklch hanya hidup di definisi token `globals.css`
+  (palet di `@theme` dan token semantik di `:root`/`[data-theme]`). Token
+  semantik yang nilainya sama dengan satu step palet didefinisikan sebagai
+  alias ke variable paletnya — contoh: `--primary: var(--color-brand-700)`,
+  `--sidebar-primary` light `var(--color-brand-700)` dan dark
+  `var(--color-brand-600)` — supaya mengubah palet cukup di satu tempat dan
+  tidak ada duplikasi hex.
+- Jika node di Figma masih hard-coded hex, ikat dulu ke variable yang benar
+  (atau dokumentasikan pengecualiannya) sebelum menulis kode; jangan jadikan
+  hex dari inspector sebagai sumber nilai di kode.
+- Perbedaan representasi oklch (kode) vs sRGB/hex (Figma) adalah token yang
+  sama dalam format berbeda: samakan identitas tokennya, bukan angka
+  literalnya.
 
 ## Tipografi
 

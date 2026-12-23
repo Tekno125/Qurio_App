@@ -391,7 +391,7 @@ export default function QuizView({
             </p>
           </div>
         ) : (
-          <div className="overflow-hidden rounded-xl border border-border bg-card shadow-[0_8px_30px_rgb(0,0,0,0.06)]">
+          <div className="overflow-hidden rounded-xl border border-border bg-card shadow-[0_8px_30px] shadow-black/6">
             <div className="p-6 md:p-8">
               <span className="inline-flex rounded-full bg-amber-100 px-3 py-1 text-xs font-black tracking-widest text-amber-800 uppercase dark:bg-amber-950 dark:text-amber-200">
                 {poll.type}

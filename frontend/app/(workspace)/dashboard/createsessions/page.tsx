@@ -211,7 +211,7 @@ function CreateSessionsPage() {
         onSubmit={handleSubmit(handleSubmitSession)}
       >
         {/* Panel detail sesi. */}
-        <Card className="rounded-[20px] border-border py-0 shadow-[0_8px_24px_rgb(15_23_42/0.05)] dark:shadow-none">
+        <Card className="rounded-[20px] border-border py-0 shadow-[0_8px_24px] shadow-slate-900/5 dark:shadow-none">
           <CardHeader className="p-5 pb-0 sm:p-6 sm:pb-0">
             <CardTitle className="text-base font-semibold text-foreground">
               Detail Sesi
@@ -350,7 +350,7 @@ function CreateSessionsPage() {
         </Card>
 
         {/* Panel pertanyaan pertama. */}
-        <Card className="rounded-[20px] border-border py-0 shadow-[0_8px_24px_rgb(15_23_42/0.05)] dark:shadow-none">
+        <Card className="rounded-[20px] border-border py-0 shadow-[0_8px_24px] shadow-slate-900/5 dark:shadow-none">
           <CardHeader className="p-5 pb-0 sm:p-6 sm:pb-0">
             <CardTitle className="text-base font-semibold text-foreground">
               Pertanyaan Pertama
