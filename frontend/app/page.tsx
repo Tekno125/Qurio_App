@@ -647,9 +647,9 @@ export default function App() {
             <div className="mx-auto flex max-w-[860px] flex-col items-center text-center">
               <h1
                 data-hero
-                className="m-0 text-balance text-[clamp(2rem,8vw,3.5rem)] leading-[1.05] font-bold tracking-[-0.04em] text-foreground"
+                className="m-0 font-display text-balance text-[clamp(2rem,8vw,3.5rem)] leading-[1.05] font-normal tracking-tight text-brand-900 dark:text-brand-100"
               >
-                Lihat <span className="text-brand-500">pemahaman</span> setiap
+                Lihat <span>pemahaman</span> setiap
                 murid, saat itu juga.
               </h1>
               <p

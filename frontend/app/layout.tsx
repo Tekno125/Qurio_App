@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Inter } from "next/font/google";
+import { Cal_Sans, Geist, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
+const calSans = Cal_Sans({ subsets: ["latin"], weight: ["400"], variable: "--font-cal-sans" });
 import { AuthProvider } from "@/context/AuthContext";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { Toaster } from "@/components/ui/toast";
@@ -41,6 +42,7 @@ export default function RootLayout({
         geistMono.variable,
         "font-sans",
         inter.variable,
+        calSans.variable,
       )}
     >
       <body className="min-h-full flex flex-col antialiased">

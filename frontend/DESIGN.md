@@ -113,7 +113,13 @@ data/chart.
 ## Tipografi
 
 - Font sans: **Inter** (`--font-sans` via `next/font/google` di `app/layout.tsx`),
-  mono: **Geist Mono**. Heading memakai sans yang sama.
+  mono: **Geist Mono**. Heading memakai sans yang sama. Pengecualian: judul hero
+  landing page (`h1`) memakai **Cal Sans** (`--font-display` → `--font-cal-sans`,
+  weight 400 satu-satunya) khusus judul besar, dengan warna `brand-900`
+  (mode gelap: `brand-100`); teks lain tetap Inter. Di Figma judul tetap Inter
+  sebagai placeholder — keputusannya dicatat di frame
+  `landing-page-catatan-animasi` (catatan 6), dan warna judulnya sudah
+  disamakan ke variable `brand-900`.
 - Skala ukuran mengikuti Tailwind: `text-xs` 12, `text-sm` 14, `text-base` 16,
   `text-lg` 18, `text-xl` 20, `text-2xl` 24, `text-3xl` 30, dst.
 - Weight yang dipakai: 400 (regular), 500 (medium), 600 (semibold), 700 (bold),
