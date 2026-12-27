@@ -169,8 +169,7 @@ Aturan:
 - Card shadcn default-nya `rounded-2xl` — override ke `rounded-xl` bila dipakai
   sebagai kartu halaman (preseden: `createsessions` memakai `rounded-[20px]`).
 - Deviasi yang sudah ada dan menyusul diselaraskan bertahap (belum dikerjakan
-  dalam task penetapan standar ini): AccessForm (kartu `2xl`, input `xl`),
-  SettingsModal (section `2xl`, tombol `xl`), LegalPlaceholder (`3xl`, CTA `xl`),
+  dalam task penetapan standar ini): SettingsModal (section `2xl`, tombol `xl`), LegalPlaceholder (`3xl`, CTA `xl`),
   ThemeToggle (`xl`), banner error di `QuizView` (`2xl`), toast shadcn (`2xl`, internal).
 
 ## Shadow & Border
@@ -196,7 +195,7 @@ Aturan:
   mask gradasi di tepi. Class `.btn-primary` mengangkat tombol (`hover:-translate-y-0.5`)
   — hanya untuk CTA landing.
 - `@media (prefers-reduced-motion: reduce)` menonaktifkan animasi (di `globals.css`).
-- Di Figma belum ada motion style yang dipakai; status animasi cukup dicatat di sini.
+- Landing page memakai **GSAP** (`gsap` + `ScrollTrigger`, hanya di `app/page.tsx`): hero muncul bergantian dari bawah (naik 16px + fade, 0,6 detik, `power2.out`; panel demo menyusul 120ms setelah CTA), lalu tiap section reveal naik 24px + fade 0,6 detik satu kali saat masuk viewport. Marquee tetap CSS (42 detik, berhenti saat hover). Semua animasi GSAP tidak dijalankan bila `prefers-reduced-motion` aktif. Di Figma belum ada motion style yang dipakai.
 
 ## Ikon
 
@@ -256,7 +255,7 @@ Sidebar workspace diimplementasikan di `app/(workspace)/layout.tsx`.
 
 | Route aplikasi | Page Figma | Status |
 |---|---|---|
-| `/` | `landing page` | terisi (`landing-page` redesign, `landing-page-catatan-animasi` — belum diterapkan ke kode) |
+| `/` | `landing page` | terisi (redesign `landing-page` sudah diterapkan ke kode, termasuk animasi GSAP dari frame `landing-page-catatan-animasi`) |
 | `/login` | `login` | terisi |
 | `/register` | `register` | terisi |
 | `/syarat` | `syarat` | page kosong (baru dibuat) |
