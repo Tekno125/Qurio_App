@@ -5,7 +5,6 @@ import {
   useEffect,
   useRef,
   useState,
-  type CSSProperties,
   type KeyboardEvent,
   type ReactNode,
 } from "react";
@@ -15,31 +14,29 @@ import { cn } from "@/lib/utils";
 
 import {
   IconArrowRight,
+  IconArrowUp,
   IconBrandInstagram,
   IconBrandX,
   IconBrandYoutube,
   IconBolt,
   IconChartBar,
   IconCheck,
-  IconCheckbox,
   IconChevronDown,
   IconCircleCheck,
   IconDeviceMobile,
   IconDownload,
   IconFileDownload,
-  IconLayoutGrid,
-  IconList,
-  IconMessageQuestion,
   IconMenu2,
   IconRefresh,
   IconShieldCheck,
   IconTrendingUp,
-  IconTrophy,
   IconUserPlus,
   IconUsers,
   IconX,
   type Icon,
 } from "@tabler/icons-react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { AccessForm } from "@/components/AccessForm";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
@@ -47,35 +44,21 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 /* Helpers                                                             */
 /* ------------------------------------------------------------------ */
 
-// Gaya chip melayang: rotasi tetap (--rot) + animasi float (keyframes ada di <style> di hero)
-const floatStyle = (rot: number, duration: number, delay = 0): CSSProperties =>
-  ({
-    "--rot": `${rot}deg`,
-    transform: `rotate(${rot}deg)`,
-    animation: `float ${duration}s ease-in-out ${delay}s infinite`,
-  }) as CSSProperties;
-
+// Heading section versi redesign Figma: rata kiri, tanpa eyebrow.
 function SectionHeading({
-  eyebrow,
   title,
   description,
-  className,
 }: {
-  eyebrow: string;
   title: ReactNode;
   description?: string;
-  className?: string;
 }) {
   return (
-    <div className={cn("mx-auto mb-14 max-w-2xl text-center", className)}>
-      <span className="mb-4 inline-flex items-center px-3 py-1 text-xs font-bold tracking-[0.12em] text-brand-700">
-        {eyebrow}
-      </span>
-      <h2 className="m-0 text-balance text-3xl font-bold tracking-[-0.03em] text-foreground sm:text-4xl">
+    <div className="max-w-[720px]">
+      <h2 className="m-0 text-balance text-[32px] leading-[40px] font-bold tracking-[-0.03em] text-foreground sm:text-[40px] sm:leading-[48px]">
         {title}
       </h2>
       {description && (
-        <p className="mx-auto mt-4 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
+        <p className="mt-4 max-w-[640px] text-pretty text-lg leading-[29px] text-muted-foreground">
           {description}
         </p>
       )}
@@ -173,11 +156,9 @@ const faqs: [string, string][] = [
 
 const marqueeItems = [
   "Qurio: Transparansi Intelektual Murid",
-  "Tanpa Download Aplikasi & Tanpa Login Siswa",
-  "Real-time WebSocket, Respons di Bawah 0,2 Detik",
-  "Quiz, Word Cloud, Q&A, Polling dalam Satu Platform",
-  "Dua Mode: Sesi Quiz & Sesi Interaktif",
-  "Transparansi Data Kelas untuk Keputusan Mengajar",
+  "Tanpa download aplikasi & tanpa login siswa",
+  "Real-time WebSocket, respons di bawah 0,2 detik",
+  "Quiz, word cloud, Q&A, polling dalam satu platform",
 ];
 
 const footerLinks = [
@@ -240,50 +221,19 @@ function DashboardPreview() {
         ];
 
   return (
-    <div className="mt-14 overflow-hidden rounded-3xl border border-border bg-card shadow-[0_2px_4px_rgba(15,23,42,0.04),0_32px_64px_-24px_rgba(59,91,255,0.2)] sm:mt-16">
-      <div className="flex min-h-12 items-center justify-between gap-3 border-b border-border bg-secondary/60 px-4 py-3 sm:px-6">
+    <div className="overflow-hidden rounded-xl border border-border bg-card shadow-[0_2px_4px_color-mix(in_oklch,var(--color-slate-900)_4%,transparent),0_32px_64px_-24px_color-mix(in_oklch,var(--color-brand-700)_20%,transparent)]">
+      <div className="flex h-12 items-center justify-between gap-3 border-b border-border bg-secondary px-6">
         <div className="flex items-center gap-2" aria-hidden="true">
           <span className="size-2.5 rounded-full bg-rose-300" />
           <span className="size-2.5 rounded-full bg-amber-300" />
           <span className="size-2.5 rounded-full bg-emerald-300" />
         </div>
-        <span className="rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-bold text-primary">
+        <span className="rounded-full bg-brand-100 px-3 py-1 text-xs font-bold text-primary">
           Contoh tampilan · Data simulasi
         </span>
       </div>
 
-      <div className="grid md:grid-cols-[190px_minmax(0,1fr)]">
-        <aside className="hidden border-r border-sidebar-border bg-sidebar p-4 md:block">
-          <Image
-            src="/Qurio-Cropped.svg"
-            alt="Qurio"
-            width={78}
-            height={37}
-            className="mb-6 h-8 w-auto object-contain object-left"
-          />
-          <span className="mb-5 flex min-h-10 items-center justify-center rounded-lg bg-brand-500 px-2 text-xs font-semibold text-white">
-            + Buat Sesi Baru
-          </span>
-          <p className="mb-2 px-2 text-xs font-semibold text-[#64728d]">
-            Workspace
-          </p>
-          <div className="space-y-1 text-xs font-medium text-[#64728b]">
-            <span className="flex min-h-9 items-center gap-2 rounded-lg px-2.5">
-              <IconLayoutGrid className="size-4" />
-              Dashboard
-            </span>
-            <span className="flex min-h-9 items-center gap-2 rounded-lg px-2.5">
-              <IconList className="size-4" />
-              Session List
-            </span>
-            <span className="flex min-h-9 items-center gap-2 rounded-lg bg-brand-500 px-2.5 font-semibold text-white">
-              <IconTrendingUp className="size-4" />
-              Analytics
-            </span>
-          </div>
-        </aside>
-
-        <div className="min-w-0 p-4 sm:p-6 lg:p-7">
+      <div className="min-w-0 p-4 sm:p-7">
           <div className="flex flex-col gap-3 xl:flex-row xl:items-start xl:justify-between">
             <div>
               <h3 className="m-0 text-xl font-bold tracking-tight text-foreground sm:text-2xl">
@@ -297,15 +247,15 @@ function DashboardPreview() {
               className="flex flex-wrap gap-2 justify-end"
               aria-label="Aksi contoh"
             >
-              <span className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-border bg-background px-2.5 text-xs font-medium text-muted-foreground">
+              <span className="inline-flex h-9 items-center gap-1.5 rounded-md border border-border bg-background px-2.5 text-xs font-medium text-muted-foreground">
                 <IconRefresh className="size-4" />
                 Muat ulang
               </span>
-              <span className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-border bg-background px-2.5 text-xs font-medium text-muted-foreground">
+              <span className="inline-flex h-9 items-center gap-1.5 rounded-md border border-border bg-background px-2.5 text-xs font-medium text-muted-foreground">
                 <IconDownload className="size-4" />
                 Ekspor CSV
               </span>
-              <span className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-border bg-background px-2.5 text-xs font-medium text-muted-foreground">
+              <span className="inline-flex h-9 items-center gap-1.5 rounded-md border border-border bg-background px-2.5 text-xs font-medium text-muted-foreground">
                 <IconDownload className="size-4" />
                 Ekspor PDF
               </span>
@@ -334,7 +284,7 @@ function DashboardPreview() {
                 onClick={() => setActiveTab(tab)}
                 onKeyDown={handleTabKeyDown}
                 className={cn(
-                  "-mb-px inline-flex min-h-11 items-center border-b-2 px-3 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 sm:px-4 sm:text-sm",
+                  "-mb-px inline-flex min-h-11 items-center border-b-2 px-3 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:px-4 sm:text-sm",
                   activeTab === tab
                     ? "border-primary text-foreground"
                     : "border-transparent text-muted-foreground hover:text-foreground",
@@ -356,15 +306,15 @@ function DashboardPreview() {
               {stats.map(([label, value, detail]) => (
                 <div
                   key={label}
-                  className="min-w-0 rounded-xl border border-border bg-background p-3 sm:rounded-2xl sm:p-4"
+                  className="min-w-0 rounded-xl border border-border bg-background p-4"
                 >
-                  <p className="m-0 min-h-8 text-xs font-medium leading-snug text-muted-foreground sm:min-h-0">
+                  <p className="m-0 text-xs font-medium text-muted-foreground">
                     {label}
                   </p>
-                  <p className="m-0 mt-1.5 text-xl font-bold tabular-nums tracking-tight text-foreground sm:text-2xl">
+                  <p className="m-0 mt-1.5 text-2xl leading-8 font-bold tabular-nums tracking-tight text-foreground">
                     {value}
                   </p>
-                  <p className="m-0 mt-1 hidden text-xs text-muted-foreground sm:block">
+                  <p className="m-0 mt-1 text-xs text-muted-foreground">
                     {detail}
                   </p>
                 </div>
@@ -373,17 +323,17 @@ function DashboardPreview() {
 
             {activeTab === "quiz" ? (
               <div className="mt-3 grid gap-3 lg:grid-cols-2">
-                <section className="rounded-2xl border border-border bg-background p-4 sm:p-5">
+                <section className="rounded-xl border border-border bg-background p-5">
                   <h4 className="m-0 text-sm font-bold text-foreground">
                     Ringkasan Kelas
                   </h4>
-                  <p className="m-0 mt-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
-                    Kehadiran contoh berada di 92%. Skor rata-rata kuis 78%
+                  <p className="m-0 mt-2 text-sm leading-[23px] text-muted-foreground">
+                    Kehadiran contoh berada di 92%. Skor rata-rata kuis 78% —
                     Fotosintesis menjadi topik dengan persentase jawaban salah
                     tertinggi.
                   </p>
                 </section>
-                <section className="rounded-2xl border border-border bg-background p-4 sm:p-5">
+                <section className="rounded-xl border border-border bg-background p-5">
                   <h4 className="m-0 text-sm font-bold text-foreground">
                     Kehadiran per Sesi
                   </h4>
@@ -417,48 +367,6 @@ function DashboardPreview() {
                     ))}
                   </div>
                 </section>
-                <section className="rounded-2xl border border-border bg-background p-4 sm:col-span-2 sm:p-5">
-                  <h4 className="m-0 text-sm font-bold text-foreground">
-                    Topik Paling Sulit
-                  </h4>
-                  <div className="mt-3 grid gap-3 sm:grid-cols-3">
-                    {[
-                      ["Fotosintesis", 68],
-                      ["Sistem Pernapasan", 54],
-                      ["Tata Surya", 41],
-                    ].map(([name, pct]) => (
-                      <div
-                        key={name}
-                        className="min-w-0 rounded-xl bg-muted/50 p-3"
-                      >
-                        <div className="mb-2 flex justify-between gap-2 text-xs">
-                          <span className="truncate font-medium">{name}</span>
-                          <span
-                            className={cn(
-                              "font-bold tabular-nums",
-                              Number(pct) >= 60
-                                ? "text-rose-700"
-                                : "text-amber-700",
-                            )}
-                          >
-                            {pct}%
-                          </span>
-                        </div>
-                        <div className="h-2 overflow-hidden rounded-full bg-background">
-                          <div
-                            className={cn(
-                              "h-full rounded-full",
-                              Number(pct) >= 60
-                                ? "bg-rose-500"
-                                : "bg-amber-500",
-                            )}
-                            style={{ width: `${pct}%` }}
-                          />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </section>
               </div>
             ) : (
               <div className="mt-3 space-y-3">
@@ -481,7 +389,7 @@ function DashboardPreview() {
                     </div>
                   ))}
                 </div>
-                <section className="rounded-2xl border border-border bg-background p-4 sm:p-5">
+                <section className="rounded-xl border border-border bg-background p-5">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
                       <h4 className="m-0 text-sm font-bold text-foreground">
@@ -536,7 +444,6 @@ function DashboardPreview() {
             />
           </div>
         </div>
-      </div>
     </div>
   );
 }
@@ -571,6 +478,41 @@ export default function App() {
     };
   }, [mobileMenuOpen]);
 
+  // Animasi GSAP sesuai catatan di Figma (landing-page-catatan-animasi):
+  // hero muncul bergantian dari bawah, section reveal sekali saat scroll.
+  // Marquee tetap CSS; semua animasi mati untuk prefers-reduced-motion.
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    gsap.registerPlugin(ScrollTrigger);
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        "[data-hero]",
+        { y: 16, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.6, ease: "power2.out", stagger: 0.1 },
+      );
+      // Panel demo menyusul 120ms setelah CTA mulai muncul.
+      gsap.fromTo(
+        "[data-hero-panel]",
+        { y: 16, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.6, ease: "power2.out", delay: 0.32 },
+      );
+      gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
+        gsap.fromTo(
+          el,
+          { y: 24, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.6,
+            ease: "power2.out",
+            scrollTrigger: { trigger: el, start: "top 85%", once: true },
+          },
+        );
+      });
+    });
+    return () => ctx.revert();
+  }, []);
+
   return (
     <main id="top" className="theme-transition transition-colors duration-300">
       {/* ============================ NAVBAR ============================ */}
@@ -595,7 +537,7 @@ export default function App() {
           </a>
           <nav
             aria-label="Navigasi utama"
-            className="hidden md:mx-auto md:flex md:items-center md:gap-9 md:text-sm md:font-semibold md:text-muted-foreground [&_a]:rounded-md [&_a]:py-2 [&_a]:transition-colors [&_a]:duration-200 [&_a:hover]:text-brand-700 [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-brand-500"
+            className="hidden md:mx-auto md:flex md:items-center md:gap-9 md:text-sm md:font-semibold md:text-muted-foreground [&_a]:rounded-md [&_a]:py-2 [&_a]:transition-colors [&_a]:duration-200 [&_a:hover]:text-brand-700 [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-primary"
           >
             <a href="#features">Fitur</a>
             <a href="#modes">Cara Kerja</a>
@@ -604,7 +546,7 @@ export default function App() {
           </nav>
           <button
             type="button"
-            className="grid size-11 shrink-0 place-items-center rounded-xl border border-border text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 md:hidden"
+            className="grid size-11 shrink-0 place-items-center rounded-xl border border-border text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:hidden"
             aria-label={
               mobileMenuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"
             }
@@ -620,20 +562,20 @@ export default function App() {
           </button>
           <div className="hidden items-center gap-1 sm:gap-2 md:flex">
             <Link
-              className="inline-flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-lg px-2 text-sm font-semibold text-foreground transition-colors hover:text-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 sm:px-3"
+              className="inline-flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-lg px-2 text-sm font-semibold text-foreground transition-colors hover:text-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:px-3"
               href="/login"
             >
               <span>Masuk</span>
             </Link>
             <Link
-              className="inline-flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-xl bg-brand-500 px-2.5 py-2.5 text-xs font-bold text-white shadow-[0_1px_2px_rgba(15,23,42,0.08),0_6px_16px_-6px_rgba(59,91,255,0.55)] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-brand-600 hover:shadow-[0_10px_24px_-8px_rgba(59,91,255,0.6)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:px-4 sm:text-sm"
+              className="inline-flex h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-lg bg-primary px-4 text-sm font-bold text-white shadow-[0_1px_2px_rgba(15,23,42,0.08),0_6px_16px_-6px_color-mix(in_oklch,var(--color-brand-700)_55%,transparent)] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-brand-800 hover:shadow-[0_10px_24px_-8px_color-mix(in_oklch,var(--color-brand-700)_60%,transparent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               href="/register"
             >
               <span>Daftar Gratis</span>
             </Link>
             <button
               type="button"
-              className="grid size-11 shrink-0 place-items-center rounded-xl border-0 bg-transparent text-foreground transition-colors hover:bg-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 md:hidden"
+              className="grid size-11 shrink-0 place-items-center rounded-xl border-0 bg-transparent text-foreground transition-colors hover:bg-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:hidden"
               aria-label={
                 mobileMenuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"
               }
@@ -671,7 +613,7 @@ export default function App() {
               key={href}
               href={href}
               onClick={() => setMobileMenuOpen(false)}
-              className="flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold text-muted-foreground transition-colors hover:bg-brand-50 hover:text-brand-800 focus-visible:outline-2 focus-visible:outline-brand-500"
+              className="flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold text-muted-foreground transition-colors hover:bg-brand-50 hover:text-brand-800 focus-visible:outline-2 focus-visible:outline-primary"
             >
               {label}
             </a>
@@ -687,7 +629,7 @@ export default function App() {
             <Link
               href="/register"
               onClick={() => setMobileMenuOpen(false)}
-              className="inline-flex min-h-11 items-center justify-center rounded-xl bg-brand-500 px-4 text-sm font-bold text-white hover:bg-brand-600"
+              className="inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-4 text-sm font-bold text-white hover:bg-brand-800"
             >
               Daftar Gratis
             </Link>
@@ -700,281 +642,50 @@ export default function App() {
 
       <div className="flex min-h-[calc(100svh-4rem)] flex-col sm:min-h-[calc(100svh-5rem)]">
         {/* ============================== HERO ============================ */}
-        <section
-          className="relative flex min-h-0 flex-1 flex-col justify-center overflow-hidden bg-background py-3 sm:py-8"
-          style={{
-            backgroundImage: "var(--landing-dot-pattern)",
-            backgroundSize: "22px 22px",
-          }}
-        >
-          {/* Fade agar titik-titik hilang halus di tepi atas & bawah */}
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-background to-transparent" />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-background to-transparent" />
-          {/* Glow biru lembut di belakang headline */}
-          <div
-            className="pointer-events-none absolute left-1/2 top-1/3 h-[420px] w-[720px] max-w-full -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl"
-            style={{ backgroundColor: "var(--landing-glow)" }}
-          />
-
-          <style>{`
-          @keyframes float {
-            0%, 100% { transform: translateY(0) rotate(var(--rot, 0deg)); }
-            50% { transform: translateY(-6px) rotate(var(--rot, 0deg)); }
-          }
-          @media (prefers-reduced-motion: reduce) {
-            .qurio-float { animation: none !important; }
-          }
-        `}</style>
-
-          {/* 6 chip contoh hasil siswa, hanya desktop */}
-          <div
-            className="pointer-events-none absolute inset-0 hidden lg:block"
-            aria-hidden="true"
-          >
-            {/* 1 - Word Cloud */}
-            <div
-              className="qurio-float absolute top-[12%] left-[5%] rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 shadow-[0_8px_24px_-12px_rgba(16,185,129,0.45)] dark:border-emerald-800/70 dark:bg-emerald-950/40 dark:shadow-[0_8px_24px_-12px_rgba(16,185,129,0.25)]"
-              style={floatStyle(-4, 5)}
-            >
-              <p className="text-xl font-bold leading-tight text-emerald-800 dark:text-emerald-200">
-                Fotosintesis
-              </p>
-              <p className="mt-0.5 text-xs text-emerald-700 dark:text-emerald-300">
-                dari 24 siswa
-              </p>
-            </div>
-
-            {/* 2 - Q&A */}
-            <div
-              className="qurio-float absolute top-[16%] right-[5%] max-w-[230px] rounded-2xl border border-purple-200 bg-purple-50 px-4 py-3 shadow-[0_8px_24px_-12px_rgba(147,51,234,0.4)] dark:border-purple-800/70 dark:bg-purple-950/40 dark:shadow-[0_8px_24px_-12px_rgba(147,51,234,0.25)]"
-              style={floatStyle(3, 6, 0.5)}
-            >
-              <div className="flex items-start gap-2">
-                <IconMessageQuestion className="mt-0.5 size-4 shrink-0 text-purple-700 dark:text-purple-300" />
-                <div>
-                  <p className="text-sm font-semibold leading-tight text-purple-900 dark:text-purple-100">
-                    Kenapa daun hijau?
-                  </p>
-                  <p className="mt-1 text-xs text-purple-700 dark:text-purple-300">
-                    18 upvote · Dijawab
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* 3 - Quiz */}
-            <div
-              className="qurio-float absolute bottom-[20%] left-[8%] rounded-2xl border border-blue-200 bg-blue-50 px-4 py-3 shadow-[0_8px_24px_-12px_rgba(59,130,246,0.45)] dark:border-blue-800/70 dark:bg-blue-950/40 dark:shadow-[0_8px_24px_-12px_rgba(59,130,246,0.25)]"
-              style={floatStyle(2, 5.5, 1)}
-            >
-              <div className="flex items-center gap-2">
-                <IconCircleCheck className="size-4 text-blue-700 dark:text-blue-300" />
-                <div>
-                  <p className="text-sm font-bold text-blue-900 dark:text-blue-100">
-                    Mars
-                  </p>
-                  <p className="text-xs text-blue-700 dark:text-blue-300">
-                    78% benar
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* 4 - Polling */}
-            <div
-              className="qurio-float absolute bottom-[16%] right-[8%] rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 shadow-[0_8px_24px_-12px_rgba(245,158,11,0.45)] dark:border-amber-800/70 dark:bg-amber-950/40 dark:shadow-[0_8px_24px_-12px_rgba(245,158,11,0.25)]"
-              style={floatStyle(-3, 6.5, 1.5)}
-            >
-              <div className="mb-1.5 flex items-center gap-2">
-                <IconCheckbox className="size-4 text-amber-700 dark:text-amber-300" />
-                <p className="text-xs font-semibold text-amber-900 dark:text-amber-100">
-                  Jakarta
-                </p>
-                <span className="text-xs font-bold text-amber-800 dark:text-amber-200">
-                  48%
-                </span>
-              </div>
-              <div className="h-1.5 w-24 overflow-hidden rounded-full bg-amber-200/70 dark:bg-amber-900/50">
-                <div className="h-full w-[48%] rounded-full bg-amber-500" />
-              </div>
-            </div>
-
-            {/* 5 - Siswa */}
-            <div
-              className="qurio-float absolute top-[42%] left-[3%] rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 shadow-[0_8px_24px_-12px_rgba(244,63,94,0.4)] dark:border-rose-800/70 dark:bg-rose-950/40 dark:shadow-[0_8px_24px_-12px_rgba(244,63,94,0.25)]"
-              style={floatStyle(5, 5.2, 0.8)}
-            >
-              <div className="flex items-center gap-2">
-                <IconTrophy className="size-4 text-rose-700 dark:text-rose-300" />
-                <div>
-                  <p className="text-xs font-bold text-rose-900 dark:text-rose-100">
-                    Vina Oktaviani
-                  </p>
-                  <p className="text-xs text-rose-700 dark:text-rose-300">
-                    Konsisten 7 kuis
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* 6 - Status live */}
-            <div
-              className="qurio-float absolute top-[40%] right-[3%] rounded-2xl border border-border bg-background border-white px-4 py-3 shadow-[0_8px_24px_-12px_rgba(15,23,42,0.25)] dark:shadow-[0_8px_24px_-12px_rgba(0,0,0,0.6)]"
-              style={floatStyle(-2, 4.8, 1.2)}
-            >
-              <div className="flex items-center gap-2">
-                <span className="relative flex size-2">
-                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75 motion-reduce:animate-none" />
-                  <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
-                </span>
-                <p className="text-xs font-semibold text-foreground">
-                  24 siswa di kelas
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Chip melayang versi mobile, memakai empat contoh utama desktop */}
-          <div
-            className="pointer-events-none absolute inset-x-2 top-2 bottom-2 lg:hidden"
-            aria-hidden="true"
-          >
-            <div
-              className="qurio-float absolute left-[2%] top-[3%] w-[44%] rounded-2xl border border-emerald-200 bg-emerald-50 px-3 py-2 shadow-[0_8px_24px_-12px_rgba(16,185,129,0.45)] dark:border-emerald-800/70 dark:bg-emerald-950/40 dark:shadow-[0_8px_24px_-12px_rgba(16,185,129,0.25)] sm:left-[5%] sm:w-auto sm:px-4 sm:py-3"
-              style={floatStyle(-4, 5)}
-            >
-              <p className="text-sm font-bold leading-tight text-emerald-800 dark:text-emerald-200 sm:text-base">
-                Fotosintesis
-              </p>
-              <p className="mt-0.5 text-xs text-emerald-700 dark:text-emerald-300">
-                dari 24 siswa
-              </p>
-            </div>
-
-            <div
-              className="qurio-float absolute right-[2%] top-[3%] w-[48%] rounded-2xl border border-purple-200 bg-purple-50 px-2.5 py-2 shadow-[0_8px_24px_-12px_rgba(147,51,234,0.4)] dark:border-purple-800/70 dark:bg-purple-950/40 dark:shadow-[0_8px_24px_-12px_rgba(147,51,234,0.25)] sm:right-[5%] sm:w-auto sm:max-w-[230px] sm:px-4 sm:py-3"
-              style={floatStyle(3, 6, 0.5)}
-            >
-              <div className="flex items-start gap-1.5 sm:gap-2">
-                <IconMessageQuestion className="mt-0.5 size-4 shrink-0 text-purple-700 dark:text-purple-300" />
-                <div className="min-w-0">
-                  <p className="text-sm font-semibold leading-tight text-purple-900 dark:text-purple-100">
-                    Kenapa daun hijau?
-                  </p>
-                  <p className="mt-1 text-xs text-purple-700 dark:text-purple-300">
-                    18 upvote · Dijawab
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div
-              className="qurio-float absolute bottom-[16%] left-[2%] w-[46%] rounded-2xl border border-rose-200 bg-rose-50 px-2.5 py-2 shadow-[0_8px_24px_-12px_rgba(244,63,94,0.4)] dark:border-rose-800/70 dark:bg-rose-950/40 dark:shadow-[0_8px_24px_-12px_rgba(244,63,94,0.25)] sm:bottom-[20%] sm:left-[5%] sm:w-auto sm:px-4 sm:py-3"
-              style={floatStyle(5, 5.2, 0.8)}
-            >
-              <div className="flex items-center gap-1.5 sm:gap-2">
-                <IconTrophy className="size-4 shrink-0 text-rose-700 dark:text-rose-300" />
-                <div className="min-w-0">
-                  <p className="text-xs font-bold leading-tight text-rose-900 dark:text-rose-100 sm:text-sm">
-                    Vina Oktaviani
-                  </p>
-                  <p className="text-xs text-rose-700 dark:text-rose-300">
-                    Konsisten 7 kuis
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div
-              className="qurio-float absolute bottom-[16%] right-[2%] w-[46%] rounded-2xl border border-border bg-background px-2.5 py-2 shadow-[0_8px_24px_-12px_rgba(15,23,42,0.25)] dark:shadow-[0_8px_24px_-12px_rgba(0,0,0,0.6)] sm:bottom-[20%] sm:right-[5%] sm:w-auto sm:px-4 sm:py-3"
-              style={floatStyle(-2, 4.8, 1.2)}
-            >
-              <div className="flex items-center gap-1.5 sm:gap-2">
-                <span className="relative flex size-2 shrink-0">
-                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75 motion-reduce:animate-none" />
-                  <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
-                </span>
-                <p className="text-xs font-semibold text-foreground">
-                  24 siswa di kelas
-                </p>
-              </div>
-            </div>
-
-            <div
-              className="qurio-float absolute bottom-[3%] left-[4%] rounded-2xl border border-blue-200 bg-blue-50 px-3 py-2 shadow-[0_8px_24px_-12px_rgba(59,130,246,0.45)] dark:border-blue-800/70 dark:bg-blue-950/40 dark:shadow-[0_8px_24px_-12px_rgba(59,130,246,0.25)] sm:bottom-[5%] sm:left-[8%] sm:px-4 sm:py-3"
-              style={floatStyle(2, 5.5, 1)}
-            >
-              <div className="flex items-center gap-1.5 sm:gap-2">
-                <IconCircleCheck className="size-4 text-blue-700 dark:text-blue-300" />
-                <div>
-                  <p className="text-sm font-bold leading-tight text-blue-900 dark:text-blue-100">
-                    Mars
-                  </p>
-                  <p className="text-xs text-blue-700 dark:text-blue-300">
-                    78% benar
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div
-              className="qurio-float absolute bottom-[3%] right-[4%] rounded-2xl border border-amber-200 bg-amber-50 px-3 py-2 shadow-[0_8px_24px_-12px_rgba(245,158,11,0.45)] dark:border-amber-800/70 dark:bg-amber-950/40 dark:shadow-[0_8px_24px_-12px_rgba(245,158,11,0.25)] sm:bottom-[5%] sm:right-[8%] sm:px-4 sm:py-3"
-              style={floatStyle(-3, 6.5, 1.5)}
-            >
-              <div className="mb-1 flex items-center gap-1.5 sm:mb-1.5 sm:gap-2">
-                <IconCheckbox className="size-4 text-amber-700 dark:text-amber-300" />
-                <p className="text-xs font-semibold text-amber-900 dark:text-amber-100">
-                  Jakarta
-                </p>
-                <span className="text-xs font-bold text-amber-800 dark:text-amber-200">
-                  48%
-                </span>
-              </div>
-              <div className="h-1.5 w-20 overflow-hidden rounded-full bg-amber-200/70 dark:bg-amber-900/50 sm:w-24">
-                <div className="h-full w-[48%] rounded-full bg-amber-500" />
-              </div>
-            </div>
-          </div>
-
-          <div className="relative z-10 mx-auto w-full max-w-[1180px] px-4 pt-20 pb-20 sm:px-6 sm:py-0">
-            <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-              <h1 className="m-0 text-balance text-[clamp(32px,8.8vw,56px)] font-bold leading-[1.05] tracking-[-0.04em] text-foreground sm:text-[clamp(34px,4.4vw,56px)]">
-                <span className="block">Transparansi</span>
-                <span className="block whitespace-nowrap">
-                  <span className="relative inline-block text-brand-700 after:absolute after:inset-x-0 after:bottom-[0.04em] after:-z-10 after:h-[0.14em] after:rounded-full after:bg-brand-200/80">
-                    Intelektual
-                  </span>{" "}
-                  Murid
-                </span>
+        <section className="bg-background pt-14 pb-12 sm:pt-[84px] sm:pb-[72px]">
+          <div className="mx-auto w-full max-w-[1200px] px-6">
+            <div className="mx-auto flex max-w-[860px] flex-col items-center text-center">
+              <h1
+                data-hero
+                className="m-0 font-display text-balance text-[clamp(2rem,8vw,3.5rem)] leading-[1.05] font-normal tracking-tight text-brand-900 dark:text-brand-100"
+              >
+                Lihat <span>pemahaman</span> setiap
+                murid, saat itu juga.
               </h1>
-
-              <p className="mx-auto mt-3 max-w-xl text-balance text-[15px] leading-[1.45] text-muted-foreground sm:mt-6 sm:text-lg sm:leading-[1.65]">
-                Qurio membuat pemahaman setiap murid terlihat jelas: siapa yang
-                paham, siapa yang tertinggal, dan topik mana yang sulit,
-                langsung dari kuis, word cloud, Q&amp;A, dan polling real-time.
+              <p
+                data-hero
+                className="mt-6 max-w-[640px] text-pretty text-base leading-[29px] text-muted-foreground sm:text-lg"
+              >
+                Qurio menampilkan siapa yang sudah paham, siapa yang
+                tertinggal, dan topik mana yang masih sulit — langsung dari
+                kuis, word cloud, tanya jawab, dan polling di kelasmu.
               </p>
-
-              <div className="mt-4 grid w-full grid-cols-2 items-stretch gap-2 sm:mt-7 sm:flex sm:w-auto sm:flex-wrap sm:justify-center sm:gap-4">
+              <div
+                data-hero
+                className="mt-8 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4"
+              >
                 <Link
                   href="/register"
-                  className="inline-flex min-h-12 items-center justify-center gap-1 rounded-xl bg-brand-500 px-2 py-3 text-[13px] font-bold text-white shadow-[0_1px_2px_rgba(15,23,42,0.08),0_10px_24px_-8px_rgba(59,91,255,0.6)] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-brand-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:gap-2 sm:px-6 sm:text-sm"
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-primary px-6 text-sm font-bold text-white shadow-[0_1px_2px_rgba(15,23,42,0.08),0_10px_24px_-8px_color-mix(in_oklch,var(--color-brand-700)_60%,transparent)] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-brand-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                 >
-                  Buat Sesi Gratis
+                  Buat sesi gratis
                   <IconArrowRight className="size-4" />
                 </Link>
                 <a
                   href="#modes"
-                  className="inline-flex min-h-12 items-center justify-center rounded-xl border border-border bg-background px-2 py-3 text-[13px] font-bold text-brand-700 shadow-sm transition-colors duration-200 hover:border-brand-200 hover:bg-brand-50 hover:text-brand-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 sm:px-6 sm:text-sm"
+                  className="inline-flex h-12 items-center justify-center rounded-lg border border-border bg-background px-6 text-sm font-bold text-primary shadow-sm transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-brand-200 hover:bg-brand-50 hover:text-brand-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                 >
-                  Lihat Cara Kerja
+                  Lihat cara kerja
                 </a>
               </div>
-
-              <ul className="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-xs font-medium text-muted-foreground sm:mt-6 sm:gap-x-6 sm:gap-y-2 sm:text-sm">
+              <ul
+                data-hero
+                className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2"
+              >
                 {teacherBenefits.map((benefit) => (
                   <li
                     key={benefit}
-                    className="inline-flex items-center gap-1.5"
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground"
                   >
                     <IconCheck className="size-4 text-emerald-600" />
                     {benefit}
@@ -982,34 +693,34 @@ export default function App() {
                 ))}
               </ul>
             </div>
+            <div data-hero-panel className="mt-8">
+              <DashboardPreview />
+            </div>
           </div>
         </section>
 
         {/* ============================ MARQUEE =========================== */}
         <section
-          className="marquee-mask group w-full overflow-hidden border-y border-border bg-secondary"
+          className="marquee-mask group w-full overflow-hidden border-y border-border bg-muted"
           aria-label="Keunggulan utama Qurio"
         >
           <div className="marquee-track flex animate-marquee-scroll transition-none group-hover:paused motion-reduce:paused">
             {[false, true].map((hidden) => (
               <div
                 key={String(hidden)}
-                className="marquee-group flex items-center gap-5 px-6 py-4 whitespace-nowrap text-xs font-bold uppercase tracking-[0.06em] text-secondary-foreground sm:gap-12 sm:py-4 sm:text-sm sm:tracking-wide"
+                className="marquee-group flex items-center gap-12 py-4 pr-12 whitespace-nowrap text-sm font-bold text-foreground"
                 aria-hidden={hidden || undefined}
               >
-                {marqueeItems.map((item, index) => (
+                {marqueeItems.map((item) => (
                   <div
                     key={item}
-                    className="inline-flex items-center gap-8 sm:gap-12"
+                    className="inline-flex items-center gap-12"
                   >
                     <span>{item}</span>
-                    {/* Memberikan pemisah kustom berupa dot kecil hanya jika bukan item terakhir */}
-                    {index < marqueeItems.length - 1 && (
-                      <span
-                        className="h-1.5 w-1.5 rounded-full bg-border"
-                        aria-hidden="true"
-                      />
-                    )}
+                    <span
+                      className="h-1.5 w-1.5 rounded-full bg-border"
+                      aria-hidden="true"
+                    />
                   </div>
                 ))}
               </div>
@@ -1020,47 +731,46 @@ export default function App() {
 
       {/* ======================= AKSES SISWA (CTA) ====================== */}
       <section id="cta" className="bg-audience-section py-20 sm:py-24">
-        <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-center gap-10 px-6 text-center lg:grid lg:grid-cols-[1fr_auto] lg:items-center lg:gap-16 lg:text-left">
-          <div className="flex max-w-xl flex-col items-center lg:items-start">
-            <span className="mb-4 inline-flex items-center rounded-full bg-brand-50 px-3 py-1 text-xs font-bold tracking-[0.12em] text-brand-700">
-              UNTUK SISWA
-            </span>
-            <h2 className="m-0 mb-4 text-3xl font-bold tracking-[-0.03em] sm:text-4xl">
+        <div
+          data-reveal
+          className="mx-auto flex w-full max-w-[1200px] flex-col items-center justify-center gap-10 px-6 text-center lg:grid lg:grid-cols-[1fr_512px] lg:items-center lg:text-left"
+        >
+          <div className="flex max-w-[640px] flex-col items-center lg:items-start">
+            <h2 className="m-0 text-3xl font-bold tracking-[-0.03em] text-foreground sm:text-4xl">
               Sudah punya kode kelas?
             </h2>
-            <p className="m-0 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Masukkan kode akses, nama, dan nomor absen untuk langsung masuk ke
-              ruang kelas. Tanpa akun, tanpa aplikasi.
+            <p className="mt-4 max-w-[640px] text-base leading-[29px] text-neutral-600 sm:text-lg">
+              Masukkan kode akses, nama, dan nomor absen untuk langsung masuk
+              ke ruang kelas. Tanpa akun, tanpa aplikasi.
             </p>
           </div>
           <div className="flex w-full justify-center lg:justify-end">
-            <AccessForm />
+            <AccessForm className="mt-0 w-full max-w-[512px] rounded-xl px-8 py-7 sm:w-full" />
           </div>
         </div>
       </section>
 
       {/* ============================ FITUR ============================= */}
       <section id="features" className="py-20 sm:py-28">
-        <div className="mx-auto w-full max-w-6xl px-6">
+        <div data-reveal className="mx-auto w-full max-w-[1200px] px-6">
           <SectionHeading
-            eyebrow="TRANSPARANSI INTELEKTUAL"
             title="Setiap respons adalah cermin pemahaman."
             description="Jadikan data kelas sebagai dasar keputusan belajar yang tepat sasaran."
           />
 
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2">
             {featureCards.map(([Icon, title, copy]) => (
               <article key={title} className="h-full">
-                <Card className="group h-full gap-0 border-border bg-card p-7 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_12px_32px_-16px_rgba(15,23,42,0.18)] transition-all duration-300 ease-out hover:-translate-y-1 hover:border-brand-200 hover:shadow-[0_1px_2px_rgba(15,23,42,0.04),0_20px_40px_-16px_rgba(59,91,255,0.28)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-                  <span className="mb-6 grid size-14 place-items-center rounded-2xl bg-brand-50 text-primary ring-1 ring-brand-100 transition-colors duration-300 group-hover:bg-brand-500 group-hover:text-white group-hover:ring-brand-500">
+                <Card className="h-full gap-0 rounded-xl border-border bg-card p-7 shadow-card">
+                  <span className="grid size-14 place-items-center rounded-lg bg-brand-50 text-brand-500">
                     <Icon className="size-7" />
                   </span>
                   <CardHeader className="p-0">
-                    <CardTitle className="mb-3 mt-0 text-xl font-bold tracking-tight">
+                    <CardTitle className="mt-6 mb-0 text-xl font-bold tracking-tight">
                       {title}
                     </CardTitle>
                   </CardHeader>
-                  <CardContent className="p-0 text-[15px] leading-relaxed text-muted-foreground">
+                  <CardContent className="mt-3 p-0 text-[15px] leading-6 text-muted-foreground">
                     {copy}
                   </CardContent>
                 </Card>
@@ -1068,23 +778,21 @@ export default function App() {
             ))}
           </div>
 
-          <DashboardPreview />
-
           {/* Poin kepercayaan */}
-          <div className="mt-10 grid gap-4 sm:grid-cols-3">
+          <div className="mt-12 grid gap-4 sm:grid-cols-3">
             {trustPoints.map(([Icon, title, copy]) => (
               <div
                 key={title}
-                className="flex items-start gap-4 rounded-2xl border border-border bg-background p-5"
+                className="flex items-start gap-4 rounded-xl border border-border bg-card p-5"
               >
-                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-primary">
+                <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-brand-50 text-brand-500">
                   <Icon className="size-5" />
                 </span>
                 <div>
                   <p className="m-0 text-sm font-bold text-foreground">
                     {title}
                   </p>
-                  <p className="m-0 mt-1 text-sm leading-relaxed text-muted-foreground">
+                  <p className="m-0 mt-1 text-sm leading-[22px] text-muted-foreground">
                     {copy}
                   </p>
                 </div>
@@ -1096,40 +804,36 @@ export default function App() {
 
       {/* ======================== 4 INTERAKSI UTAMA ===================== */}
       <section className="bg-muted py-20 sm:py-28">
-        <div className="mx-auto w-full max-w-6xl px-6">
+        <div data-reveal className="mx-auto w-full max-w-[1200px] px-6">
           <SectionHeading
-            eyebrow="4 INTERAKSI UTAMA"
             title="Interaksi yang membuat kelas hidup."
             description="Bangun sinyal pemahaman dari setiap suara di kelas."
           />
 
-          <div className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="mt-14 grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 xl:grid-cols-4">
             {/* Word Cloud */}
-            <Card className="h-full gap-0 border-border bg-card p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_12px_32px_-16px_rgba(15,23,42,0.18)] sm:p-7">
-              <span className="mb-5 block text-xs font-extrabold tracking-[0.12em] text-primary">
-                01
-              </span>
+            <Card className="h-full gap-0 rounded-xl border-border bg-card p-6 shadow-card">
               <CardContent className="flex flex-1 flex-col p-0">
-                <h3 className="m-0 mb-3 text-[22px] font-bold tracking-tight">
+                <h3 className="m-0 text-[22px] leading-7 font-bold tracking-tight">
                   Word Cloud
                 </h3>
-                <p className="m-0 min-h-[3.25rem] text-sm leading-relaxed text-muted-foreground">
+                <p className="mt-3 text-sm leading-[23px] text-muted-foreground">
                   Curah pendapat live yang memetakan kata dan pola pikir kelas.
                 </p>
-                <div className="mt-auto flex min-h-40 flex-wrap items-center justify-center gap-x-3 gap-y-2 rounded-2xl bg-muted/60 p-4 pt-5">
+                <div className="mt-auto flex min-h-40 flex-wrap items-center justify-center gap-x-3 gap-y-2 rounded-xl bg-muted/60 p-4 pt-5">
                   <b className="text-[34px] leading-none text-brand-purple">
                     Konsep
                   </b>
                   <em className="text-[26px] not-italic text-indigo-500">
                     Seru
                   </em>
-                  <strong className="text-lg text-emerald-600">
+                  <strong className="text-lg text-emerald-700">
                     Eksperimen
                   </strong>
                   <span className="text-[15px] text-muted-foreground">
                     Berani
                   </span>
-                  <i className="text-xl not-italic text-teal-600">Ide</i>
+                  <i className="text-xl not-italic text-teal-700">Ide</i>
                   <small className="text-sm text-muted-foreground">
                     Diskusi
                   </small>
@@ -1138,15 +842,12 @@ export default function App() {
             </Card>
 
             {/* Q&A */}
-            <Card className="h-full gap-0 border-border bg-card p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_12px_32px_-16px_rgba(15,23,42,0.18)] sm:p-7">
-              <span className="mb-5 block text-xs font-extrabold tracking-[0.12em] text-primary">
-                02
-              </span>
+            <Card className="h-full gap-0 rounded-xl border-border bg-card p-6 shadow-card">
               <CardContent className="flex flex-1 flex-col p-0">
-                <h3 className="m-0 mb-3 text-[22px] font-bold tracking-tight">
+                <h3 className="m-0 text-[22px] leading-7 font-bold tracking-tight">
                   Tanya Jawab (Q&amp;A)
                 </h3>
-                <p className="m-0 min-h-[3.25rem] text-sm leading-relaxed text-muted-foreground">
+                <p className="mt-3 text-sm leading-[23px] text-muted-foreground">
                   Papan diskusi termoderasi agar semua pertanyaan terdengar.
                 </p>
 
@@ -1165,7 +866,7 @@ export default function App() {
                   ].map(([initials, question, meta]) => (
                     <div
                       key={initials}
-                      className="flex items-center gap-3 rounded-2xl border border-border bg-background p-3"
+                      className="flex items-center gap-3 rounded-lg border border-border bg-background p-3"
                     >
                       <span className="grid size-10 flex-none place-items-center rounded-full bg-secondary text-sm font-extrabold text-primary">
                         {initials}
@@ -1185,30 +886,27 @@ export default function App() {
             </Card>
 
             {/* Quiz */}
-            <Card className="h-full gap-0 border-border bg-card p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_12px_32px_-16px_rgba(15,23,42,0.18)] sm:p-7">
-              <span className="mb-5 block text-xs font-extrabold tracking-[0.12em] text-primary">
-                03
-              </span>
+            <Card className="h-full gap-0 rounded-xl border-border bg-card p-6 shadow-card">
               <CardContent className="flex flex-1 flex-col p-0">
-                <h3 className="m-0 mb-3 text-[22px] font-bold tracking-tight">
+                <h3 className="m-0 text-[22px] leading-7 font-bold tracking-tight">
                   Kuis (Quiz)
                 </h3>
-                <p className="m-0 min-h-[3.25rem] text-sm leading-relaxed text-muted-foreground">
+                <p className="mt-3 text-sm leading-[23px] text-muted-foreground">
                   Evaluasi kognitif interaktif dengan leaderboard instan.
                 </p>
-                <div className="mt-auto rounded-2xl bg-muted/60 p-4 pt-5">
+                <div className="mt-auto rounded-xl bg-muted/60 p-4 pt-5">
                   <b className="mb-3 block text-sm text-foreground">
                     Planet Merah?
                   </b>
 
-                  <div className="mt-2 flex items-center gap-2.5 rounded-xl border border-border bg-background p-2.5 text-sm text-muted-foreground">
+                  <div className="mt-2 flex items-center gap-2.5 rounded-lg border border-border bg-background p-2.5 text-sm text-muted-foreground">
                     <i className="grid size-7 place-items-center rounded-md bg-secondary text-xs font-extrabold not-italic text-muted-foreground">
                       A
                     </i>
                     <span>Venus</span>
                   </div>
 
-                  <div className="mt-2 flex items-center gap-2.5 rounded-xl border border-primary bg-brand-50 p-2.5 text-sm font-semibold text-primary">
+                  <div className="mt-2 flex items-center gap-2.5 rounded-lg border border-primary bg-brand-50 p-2.5 text-sm font-semibold text-primary">
                     <i className="grid size-7 place-items-center rounded-md bg-primary text-xs font-extrabold not-italic text-primary-foreground">
                       B
                     </i>
@@ -1223,19 +921,16 @@ export default function App() {
             </Card>
 
             {/* Polling */}
-            <Card className="h-full gap-0 border-border bg-card p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_12px_32px_-16px_rgba(15,23,42,0.18)] sm:p-7">
-              <span className="mb-5 block text-xs font-extrabold tracking-[0.12em] text-primary">
-                04
-              </span>
+            <Card className="h-full gap-0 rounded-xl border-border bg-card p-6 shadow-card">
               <CardContent className="flex flex-1 flex-col p-0">
-                <h3 className="m-0 mb-3 text-[22px] font-bold tracking-tight">
+                <h3 className="m-0 text-[22px] leading-7 font-bold tracking-tight">
                   Polling
                 </h3>
-                <p className="m-0 min-h-[3.25rem] text-sm leading-relaxed text-muted-foreground">
+                <p className="mt-3 text-sm leading-[23px] text-muted-foreground">
                   Ambil suara kelas dalam hitungan detik dan lihat hasilnya
                   langsung.
                 </p>
-                <div className="mt-auto rounded-2xl bg-muted/60 p-4 pt-5">
+                <div className="mt-auto rounded-xl bg-muted/60 p-4 pt-5">
                   <p className="m-0 mb-4 text-sm font-semibold leading-snug text-foreground">
                     Kota mana yang ingin kamu kunjungi?
                   </p>
@@ -1259,7 +954,7 @@ export default function App() {
                             className={cn(
                               "h-full rounded-full transition-[width] duration-500 motion-reduce:transition-none",
                               city === "Jakarta"
-                                ? "bg-brand-500"
+                                ? "bg-primary"
                                 : "bg-brand-300",
                             )}
                             style={{ width: `${percent}%` }}
@@ -1280,18 +975,17 @@ export default function App() {
         id="modes"
         className="bg-background py-20 text-foreground sm:py-28"
       >
-        <div className="mx-auto w-full max-w-6xl px-6">
+        <div data-reveal className="mx-auto w-full max-w-[1200px] px-6">
           <SectionHeading
-            eyebrow="MULAI DALAM HITUNGAN DETIK"
-            title="Mulai Live dalam 3 Langkah Mudah"
+            title="Mulai dalam tiga langkah."
             description="Dari nol hingga analitik kelas aktif. Tidak perlu keahlian teknis."
           />
 
-          <div className="relative">
+          <div className="relative mt-14">
             {/* Garis penghubung antar langkah (desktop) */}
             <div className="pointer-events-none absolute inset-0 z-0 hidden items-center md:flex">
               <div
-                className="h-0 flex-1 border-t-2 border-dashed border-brand-200"
+                className="h-0 flex-1 border-t-2 border-brand-300"
                 style={{
                   marginLeft: "calc((100% - 6rem) / 6)",
                   marginRight: "calc((100% - 6rem) / 6)",
@@ -1303,10 +997,10 @@ export default function App() {
               {steps.map(([num, title, copy]) => (
                 <Card
                   key={num}
-                  className="relative z-10 gap-0 rounded-3xl border-border px-8 text-center shadow-[0_1px_2px_rgba(15,23,42,0.04),0_12px_32px_-16px_rgba(15,23,42,0.18)]"
+                  className="relative z-10 gap-0 rounded-xl border-border px-8 text-center shadow-card"
                   style={{ paddingTop: 40, paddingBottom: 40 }}
                 >
-                  <span className="mx-auto mb-7 grid size-16 place-items-center rounded-2xl bg-primary text-2xl font-extrabold text-primary-foreground shadow-[0_10px_24px_-8px_rgba(59,91,255,0.55)]">
+                  <span className="mx-auto mb-7 grid size-16 place-items-center rounded-full bg-primary text-2xl font-extrabold text-primary-foreground shadow-[0_10px_24px_-8px_color-mix(in_oklch,var(--color-brand-700)_55%,transparent)]">
                     {num}
                   </span>
                   <h3 className="m-0 mb-2 text-xl font-bold tracking-tight">
@@ -1323,23 +1017,21 @@ export default function App() {
       </section>
 
       {/* ============================== FAQ ============================= */}
-      <section id="faq" className="bg-muted py-20 sm:py-28">
-        <div className="mx-auto w-full max-w-3xl px-6">
-          <SectionHeading
-            eyebrow="PERTANYAAN UMUM"
-            title="Hal yang sering ditanyakan guru."
-          />
-          <div className="space-y-3">
-            {faqs.map(([question, answer]) => (
+      <section id="faq" className="bg-background py-20 sm:py-28">
+        <div data-reveal className="mx-auto w-full max-w-[816px] px-6">
+          <SectionHeading title="Hal yang sering ditanyakan guru." />
+          <div className="mt-14 space-y-3">
+            {faqs.map(([question, answer], index) => (
               <details
                 key={question}
-                className="group rounded-2xl border border-border bg-card px-5 shadow-sm transition-colors open:border-brand-200 open:shadow-md"
+                open={index === 0}
+                className="group rounded-xl border border-border bg-card px-5"
               >
-                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 text-left text-[15px] font-semibold text-foreground marker:hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-500 [&::-webkit-details-marker]:hidden">
+                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 text-left text-[15px] font-semibold text-foreground marker:hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary [&::-webkit-details-marker]:hidden">
                   {question}
                   <IconChevronDown className="size-5 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none" />
                 </summary>
-                <p className="m-0 pb-5 text-[15px] leading-relaxed text-muted-foreground">
+                <p className="m-0 pb-5 text-[15px] leading-6 text-muted-foreground">
                   {answer}
                 </p>
               </details>
@@ -1350,25 +1042,13 @@ export default function App() {
 
       {/* ========================== CTA UNTUK GURU ====================== */}
       <section id="daftar-guru" className="bg-audience-section py-20 sm:py-24">
-        <div className="mx-auto w-full max-w-6xl px-6">
-          <div className="relative overflow-hidden rounded-3xl bg-brand-600 px-6 py-14 text-center shadow-[0_32px_64px_-24px_rgba(59,91,255,0.55)] sm:px-12 lg:grid lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12 lg:text-left">
-            <div
-              className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-white/10 blur-2xl"
-              aria-hidden="true"
-            />
-            <div
-              className="pointer-events-none absolute -bottom-28 left-1/4 size-72 rounded-full bg-white/10 blur-2xl"
-              aria-hidden="true"
-            />
-
+        <div data-reveal className="mx-auto w-full max-w-[1200px] px-6">
+          <div className="relative overflow-hidden rounded-xl bg-brand-700 px-6 py-14 text-center shadow-[0_32px_64px_-24px_color-mix(in_oklch,var(--color-brand-700)_55%,transparent)] sm:px-12 lg:grid lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12 lg:text-left">
             <div className="relative mx-auto flex max-w-xl flex-col items-center justify-center text-center lg:mx-0 lg:items-start lg:justify-start lg:text-left">
-              <span className="mb-4 inline-flex items-center rounded-full bg-white/15 px-3 py-1 text-xs font-bold tracking-[0.12em] text-white">
-                UNTUK GURU
-              </span>
-              <h2 className="m-0 mb-4 text-balance text-3xl font-bold tracking-[-0.03em] text-white sm:text-4xl">
+              <h2 className="m-0 text-balance text-3xl leading-tight font-bold tracking-[-0.03em] text-white sm:text-4xl sm:leading-[44px]">
                 Siap memahami perkembangan kelas dengan lebih jelas?
               </h2>
-              <p className="m-0 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
+              <p className="mt-4 max-w-xl text-base leading-[29px] text-white/85 sm:text-lg">
                 Daftarkan akun guru, siapkan pertanyaan pertama, lalu pantau
                 pemahaman dan keaktifan murid Anda secara langsung.
               </p>
@@ -1385,7 +1065,7 @@ export default function App() {
             <div className="relative mt-10 flex w-full flex-col items-center gap-4 lg:mt-0 lg:items-end">
               <Link
                 href="/register"
-                className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-white px-7 py-4 text-base font-extrabold text-brand-700 shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-50 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-white px-7 py-4 text-base font-extrabold text-primary shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-50 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
                 <span>Daftar Sekarang</span>
                 <IconUserPlus className="size-5" />
@@ -1394,7 +1074,7 @@ export default function App() {
                 Sudah punya akun guru?{" "}
                 <Link
                   href="/login"
-                  className="font-extrabold text-white underline underline-offset-4 hover:no-underline"
+                  className="font-extrabold text-white hover:underline hover:underline-offset-4"
                 >
                   Masuk di sini
                 </Link>
@@ -1405,8 +1085,8 @@ export default function App() {
       </section>
 
       {/* ============================= FOOTER =========================== */}
-      <footer className="border-t border-brand-900 bg-brand-950 pt-12 pb-6 text-white sm:pt-16 sm:pb-8">
-        <div className="mx-auto grid w-full max-w-6xl grid-cols-2 gap-x-8 gap-y-10 px-6 sm:grid-cols-3 lg:grid-cols-[1.5fr_1fr_0.9fr_0.9fr_1fr] lg:gap-10">
+      <footer className="border-t border-brand-900 bg-brand-950 pt-16 pb-8 text-white">
+        <div className="mx-auto grid w-full max-w-[1200px] grid-cols-2 gap-x-8 gap-y-10 px-6 sm:grid-cols-3 lg:grid-cols-[1.5fr_1fr_0.9fr_0.9fr_1fr] lg:gap-10">
           <div className="col-span-2 max-w-sm sm:col-span-3 lg:col-span-1">
             <a
               className="inline-flex h-11 w-24 items-center"
@@ -1488,7 +1168,7 @@ export default function App() {
                 href="#"
                 onClick={(event) => event.preventDefault()}
                 aria-label="Instagram, tautan belum diatur"
-                className="grid size-11 place-items-center rounded-xl border border-white/20 text-white/80 transition-colors hover:border-white/50 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="grid size-11 place-items-center rounded-lg border border-white/20 text-white/80 transition-colors hover:border-white/50 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <IconBrandInstagram className="size-5" />
               </a>
@@ -1496,7 +1176,7 @@ export default function App() {
                 href="#"
                 onClick={(event) => event.preventDefault()}
                 aria-label="X, tautan belum diatur"
-                className="grid size-11 place-items-center rounded-xl border border-white/20 text-white/80 transition-colors hover:border-white/50 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="grid size-11 place-items-center rounded-lg border border-white/20 text-white/80 transition-colors hover:border-white/50 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <IconBrandX className="size-5" />
               </a>
@@ -1504,7 +1184,7 @@ export default function App() {
                 href="#"
                 onClick={(event) => event.preventDefault()}
                 aria-label="YouTube, tautan belum diatur"
-                className="grid size-11 place-items-center rounded-xl border border-white/20 text-white/80 transition-colors hover:border-white/50 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="grid size-11 place-items-center rounded-lg border border-white/20 text-white/80 transition-colors hover:border-white/50 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <IconBrandYoutube className="size-5" />
               </a>
@@ -1512,13 +1192,14 @@ export default function App() {
           </div>
         </div>
 
-        <div className="mx-auto mt-10 flex w-full max-w-6xl flex-col gap-1 border-t border-white/15 px-6 pt-5 text-xs text-white/55 sm:mt-12 sm:flex-row sm:items-center sm:justify-between sm:pt-6">
+        <div className="mx-auto mt-12 flex w-full max-w-[1200px] flex-col gap-1 border-t border-white/15 px-6 pt-6 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between">
           <span>© 2026 Qurio. Hak cipta dilindungi undang-undang.</span>
           <a
             href="#top"
-            className="inline-flex min-h-11 items-center text-white/70 transition-colors hover:text-white"
+            className="inline-flex min-h-11 items-center gap-1.5 text-sm text-white/70 transition-colors hover:text-white"
           >
-            Kembali ke atas ↑
+            Kembali ke atas
+            <IconArrowUp className="size-4" />
           </a>
         </div>
       </footer>
